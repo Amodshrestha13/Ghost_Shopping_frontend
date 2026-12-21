@@ -28,7 +28,7 @@ function ProductData() {
   useEffect(() => {
     const getProducts = async () => {
       try {
-        const response = await axios.get("http://localhost:8000/product/find")
+        const response = await axios.get(`${API_URL}/product/find`)
         setProducts([...response.data.data].reverse())
       } catch (error) {
         console.log("error fetching data", error)
