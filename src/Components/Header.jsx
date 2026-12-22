@@ -12,7 +12,17 @@ const subscribe = (callback) => {
   }
 }
 
-const getUserSnapshot = () => localStorage.getItem("user")
+// Logged in only with a saved user AND a token that hasn't expired
+const getUserSnapshot = () => {
+  try {
+    const token = localStorage.getItem("token")
+    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")
+    const { exp } = JSON.parse(atob(base64))
+    return exp * 1000 > Date.now() ? localStorage.getItem("user") : null
+  } catch {
+    return null // no token, or a broken one
+  }
+}
 
 const parseUser = (raw) => {
   try {
