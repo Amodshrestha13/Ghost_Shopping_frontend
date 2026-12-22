@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import axios from "axios"
 import { Link } from "react-router-dom"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { GetRequest } from "./httpAPI/Productshttp"
 
 function NewArrival() {
   const [products, setProducts] = useState([])
@@ -9,7 +10,7 @@ function NewArrival() {
   useEffect(() => {
     const getProducts = async () => {
       try {
-        const response = await axios.get("http://localhost:8000/product/find")
+        const response = await GetRequest("/product/find")
         setProducts(response.data.data)
       } catch (error) {
         console.log("error fetching data", error)
