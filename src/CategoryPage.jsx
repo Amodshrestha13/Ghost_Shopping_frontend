@@ -3,6 +3,7 @@ import { Tags, Plus, Search, Pencil, Trash2, Layers } from "lucide-react"
 import TraderNav from "./Components/TraderNav";
 import { useEffect, useState } from "react"
 import axios from "axios"
+import { DeleteRequest, GetRequest, PostRequest } from "./httpAPI/OverallHttp";
 
 
 function CategoryPage() {
@@ -13,8 +14,8 @@ function CategoryPage() {
 // Gets category data from mongoDB.
   const getCategory = async ()=> {
     try{
-      const response = await axios.get('http://localhost:8000/category/find')
-      setCategory([...response.data.data].reverse())
+      const response = await GetRequest('/category/find')
+      setCategory([...response.data].reverse())
       
 
     }
@@ -32,7 +33,7 @@ function CategoryPage() {
 // Delets category.
   const deleteCategory = async (id) => {
     try{
-      await axios.delete(`http://localhost:8000/category/delete/${id}`)
+      await DeleteRequest(`/category/delete/${id}`)
       getCategory()
 
     }
@@ -49,7 +50,7 @@ function CategoryPage() {
       title: title, 
       description: description
     }]
-    const res =await axios.post("http://localhost:8000/category/create", newCategory)
+    const res =await PostRequest("/category/create", newCategory)
     console.log("response", res.data.data) 
     
 

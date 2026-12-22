@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import axios from "axios"
 import { ShoppingCart, Search, X } from "lucide-react"
 import { useNavigate, Link } from "react-router-dom"
+import { GetRequest } from "./httpAPI/Productshttp"
 
 function ProductData() {
   const navigate = useNavigate()
@@ -28,17 +29,22 @@ function ProductData() {
   }, [notice])
 
   // gets products from mongo db
-  useEffect(() => {
-    const getProducts = async () => {
-      try {
-        const response = await axios.get("http://localhost:8000/product/find")
-        setProducts([...response.data.data].reverse())
-      } catch (error) {
-        console.log("error fetching data", error)
-      }
+useEffect(() => {
+  const getProducts = async () => {
+    try {
+      const response = await GetRequest("/product/find")
+
+      console.log("Products:", response.data)
+
+      setProducts([...response.data].reverse())
+
+    } catch (error) {
+      console.log("Error fetching data:", error)
     }
-    getProducts()
-  }, [])
+  }
+
+  getProducts()
+}, [])
 
   useEffect(() => {
     localStorage.setItem("cartData", JSON.stringify(cartProd))
@@ -68,7 +74,7 @@ function ProductData() {
   }
 
   // unique category names for the filter buttons
-  const categories = [...new Set(products.map(getCategoryName))]
+  const categories = [...new Set((products || []).map(getCategoryName))]
 
   // search + category filter -> one flat list
   const filteredProducts = products.filter(

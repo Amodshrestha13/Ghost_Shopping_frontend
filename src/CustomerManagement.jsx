@@ -2,6 +2,7 @@ import { Users, Search, Trash2, MapPin, Mail, Phone, UserRound, UserPlus, Pen } 
 import TraderNav from "./Components/TraderNav"
 import { useEffect, useState } from "react"
 import axios from "axios"
+import { DeleteRequest, GetRequest, PostRequest, PutRequest } from "./httpAPI/OverallHttp"
 
 function CustomerManagement() {
   const[user, setUser] =useState([])
@@ -16,8 +17,8 @@ function CustomerManagement() {
 // Gets customer data from MongoDB.
   const getCostomer =async()=>{
     try{
-      const response =await axios.get('http://localhost:8000/user/find')
-      setUser([...response.data.data].reverse())
+      const response =await GetRequest('/user/find')
+      setUser([...response.data].reverse())
     }
     catch(err){
       console.log("error loadind customer data.",err)
@@ -45,8 +46,8 @@ function CustomerManagement() {
   }
 
   try {
-    const res = await axios.post(
-      "http://localhost:8000/user/create",
+    const res = await PostRequest(
+      "/user/create",
       newUser
     )
 
@@ -94,7 +95,7 @@ const updateUser = async () => {
       updated.password = password
     }
 
-    await axios.put(`http://localhost:8000/user/update/${editingId}`,
+    await PutRequest(`/user/update/${editingId}`,
       updated)
 
     await getCostomer()
@@ -127,7 +128,7 @@ const handleSubmit = (e) => {
 //Delets the existing users account.
 const deleteUser = async (id) => {
   try {
-    await axios.delete(`http://localhost:8000/user/delete/${id}`)
+    await DeleteRequest(`/user/delete/${id}`)
     getCostomer()
   }
   catch (error) {
@@ -355,6 +356,7 @@ const deleteUser = async (id) => {
 
     <th className="px-6 py-4">Customer Name</th>
     <th className="px-6 py-4">Email Address</th>
+    <th className="px-6 py-4">Role</th>
     <th className="px-6 py-4 text-center">Edit</th>
     <th className="px-6 py-4 text-center">Delete</th>
 
@@ -389,6 +391,11 @@ const deleteUser = async (id) => {
         {/* Email */}
         <td className="px-6 py-5 text-sm text-gray-600">
           {item.email}
+        </td>
+
+        {/* Role */}
+        <td className="px-6 py-5 text-sm text-gray-600">
+          {item.role}
         </td>
 
         {/* Edit */}

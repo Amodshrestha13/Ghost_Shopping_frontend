@@ -3,7 +3,7 @@ import Footer from "./Components/Footer"
 import { Link } from "react-router-dom"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { useState } from "react"
-import axios from "axios"
+import { PostRequest } from "./httpAPI/OverallHttp"
 
 function Order() {
   // Saved by the "Order Now" button or the cart: { user: {...}, products: [{...}, {...}] }
@@ -49,7 +49,7 @@ function Order() {
     try {
       const responses = await Promise.all(
         items.map((p) =>
-          axios.post("http://localhost:8000/order/create", {
+          PostRequest("/order/create", {
             product: p._id,
             user: user?._id,
             amount: Number(p.amount || 0) * p.quantity,
@@ -64,7 +64,7 @@ function Order() {
       )
 
       localStorage.removeItem("userData")
-      setPlaced(responses.map((res) => res.data.data))
+      setPlaced(responses.map((res) => res.data))
       setContact("")
     } catch (error) {
       console.log("error adding order", error)

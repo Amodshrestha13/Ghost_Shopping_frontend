@@ -3,6 +3,7 @@ import { Pen, Search, Trash2, ShoppingBag, ArrowUpRight} from "lucide-react"
 import TraderNav from "./Components/TraderNav"
 import { useState, useEffect } from "react"
 import axios from "axios"
+import { DeleteRequest, GetRequest, PutRequest } from "./httpAPI/OverallHttp"
 
 export default function OrderManagement() {
 
@@ -12,11 +13,11 @@ export default function OrderManagement() {
   // Get all orders from Mongo DB.
   const getOrders = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:8000/order/find"
-      );
+      const response = await GetRequest(
+        "/order/find"
+      )
 
-      setOrder([...response.data.data].reverse())
+      setOrder([...response.data].reverse())
     }
     catch (err) {
       console.log("Error loading order data.", err)
@@ -37,8 +38,8 @@ export default function OrderManagement() {
   // Delete order
   const deleteOrder = async (id) => {
     try {
-      await axios.delete(
-        `http://localhost:8000/order/delete/${id}`
+      await DeleteRequest(
+        `/order/delete/${id}`
       )
 
       getOrders()
@@ -56,7 +57,7 @@ const updateStatus = async (id, newStatus) => {
   )
 
   try {
-    await axios.put(`http://localhost:8000/order/update/${id}`, {
+    await PutRequest(`/order/update/${id}`, {
       status: newStatus,
     })
   } catch (error) {

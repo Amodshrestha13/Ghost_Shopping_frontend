@@ -3,10 +3,13 @@ import {Calendar, PackageCheck, ChartPie, Plus, Search, Trash2, Pencil} from "lu
 import axios from "axios";
 import { useState, useEffect } from "react";
 import TraderNav from "./Components/TraderNav";
+import { DeleteRequest, GetRequest } from "./httpAPI/Productshttp"
+import { PostRequest } from "./httpAPI/Productshttp"
+import { PutRequest } from "./httpAPI/Productshttp"
 
 function TraderPage() {
 
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(false)
   const[product, setProduct] = useState([])
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
@@ -43,9 +46,9 @@ function TraderPage() {
 // Gets product data from Mongo DB.
   const getProduct = async () => {
     try{
-                const response = await axios.get('http://localhost:8000/product/find')
+                const response = await GetRequest("/product/find")
                 
-                setProduct([...response.data.data].reverse())
+                setProduct([...response.data].reverse())
             }
             catch(error){
                 console.log("error fetching data", error)
@@ -71,7 +74,7 @@ function TraderPage() {
       url: image,
       size: size
     }
-    const res = await axios.post('http://localhost:8000/Product/create',newProduct, authConfig)
+    const res = await PostRequest("/product/create",newProduct,authConfig)
     console.log(res.data)
     setAmount("")
     setSelectedCategory("")
@@ -119,7 +122,7 @@ function TraderPage() {
         size
       }
 
-      await axios.put(`http://localhost:8000/Product/update/${editingId}`,update, authConfig)
+      await PutRequest(`/product/update/${editingId}` ,update, authConfig)
       await getProduct()
       setEditingId("")
       resetForm()
@@ -149,7 +152,7 @@ function TraderPage() {
   //delete products
   const deleteProduct = async(id)=>{
     try{
-      await axios.delete(`http://localhost:8000/Product/delete/${id}`,authConfig)
+      await DeleteRequest(`/product/delete/${id}`,authConfig)
       getProduct()
 
     }
