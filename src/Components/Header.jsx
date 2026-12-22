@@ -95,8 +95,9 @@ function Header() {
               </button>
             </>
           ) : (
-            <NavLink to="/login" aria-label="Log in" title="Log in" className={linkClass}>
-              <LogIn size={20} />
+            <NavLink to="/login" className={`${linkClass} gap-2 whitespace-nowrap`}>
+              <LogIn size={20} className="hidden sm:block" />
+              <span className="text-xs sm:text-sm font-bold">Log in</span>
             </NavLink>
           )}
         </nav>
