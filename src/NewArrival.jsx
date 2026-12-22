@@ -11,7 +11,7 @@ function NewArrival() {
     const getProducts = async () => {
       try {
         const response = await GetRequest("/product/find")
-        setProducts(response.data.data)
+        setProducts(response.data)
       } catch (error) {
         console.log("error fetching data", error)
       }
