@@ -2,6 +2,7 @@ import { useState } from "react"
 import axios from "axios"
 import { Link, useNavigate } from "react-router-dom"
 import { Mail, Lock, Eye, EyeOff, ArrowRight, ArrowLeft } from "lucide-react"
+import {  PostRequest } from "./httpAPI/OverallHttp"
 
 function LogIn() {
   const [showPassword, setShowPassword] = useState(false)
@@ -14,14 +15,18 @@ function LogIn() {
     e.preventDefault()
 
     try {
-      const res = await axios.post("http://localhost:8000/user/login", { email, password })
-      setMessage(res.data.message)
+      const res = await PostRequest("/user/login", { email, password })
+      console.log("login response:", res)
 
-      localStorage.setItem("token", res.data.token)
-      localStorage.setItem("user", JSON.stringify(res.data.user))
+      setMessage(res.message)
+
+      localStorage.setItem("token", res.token)
+      localStorage.setItem("user", JSON.stringify(res.user))
+      window.dispatchEvent(new Event("auth-change"))
+
 
       // admins go to the product management page, everyone else goes home
-      if (res.data.user.role === "admin") {
+      if (res.user.role === "admin") {
         navigate("/trader")
       } else {
         navigate("/")

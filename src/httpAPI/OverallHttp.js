@@ -23,3 +23,4 @@ export async function DeleteRequest(path) {
   const response = await axios.delete(`${API_URL}${path}`)
   return response.data
 }
+

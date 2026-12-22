@@ -2,6 +2,7 @@ import { useState } from "react"
 import axios from "axios"
 import { Link } from "react-router-dom"
 import { User, Users, Mail, Lock, Eye, EyeOff, ArrowRight, ArrowLeft, ChevronDown } from "lucide-react"
+import { PostRequest } from "./httpAPI/OverallHttp"
 
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false)
@@ -22,10 +23,10 @@ function SignIn() {
     }
 
     try {
-      const res = await axios.post("http://localhost:8000/user/create", newUser)
+      const res = await PostRequest("/user/create", newUser)
       console.log("response", res.data)
 
-      setMessage(res.data.message)
+      setMessage(res.message)
       setEmail("")
       setPassword("")
       setUser("")

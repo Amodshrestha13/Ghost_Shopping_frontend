@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import {Pencil, Check, X, User, Mail, Lock, ShieldCheck, ArrowLeft, CheckCircle2, AlertCircle} from "lucide-react";
 
 import CustomerNav from "./Components/CustomerNav";
+import { PutRequest } from "./httpAPI/OverallHttp";
 
 function Profile() {
   const [user, setUser] = useState(() =>
@@ -22,12 +23,12 @@ function Profile() {
     setPassword("");
     setMessage({ type: "", text: "" });
     setEditing(true);
-  };
+  }
 
   const cancelEdit = () => {
     setPassword("");
     setEditing(false);
-  };
+  }
 
   const updateUser = async (e) => {
     e.preventDefault();
@@ -40,8 +41,8 @@ function Profile() {
         updated.password = password;
       }
 
-      const response = await axios.put(
-        `http://localhost:8000/user/update/${user._id}`,
+      const response = await PutRequest(
+        `/user/update/${user._id}`,
         updated
       );
 
@@ -49,8 +50,8 @@ function Profile() {
         ...user,
         fullName,
         email,
-        ...response.data?.data,
-      };
+        ...response.data
+      }
 
       delete newUser.password;
 

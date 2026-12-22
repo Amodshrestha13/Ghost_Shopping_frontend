@@ -3,6 +3,7 @@ import axios from "axios"
 import { Link } from "react-router-dom"
 import { ShoppingCart, ArrowRight, Clock, CheckCircle2, XCircle } from "lucide-react"
 import CustomerNav from "./Components/CustomerNav"
+import { GetRequest } from "./httpAPI/OverallHttp"
 
 function MyOrders() {
   const [Order, setOrder] = useState([])
@@ -10,8 +11,8 @@ function MyOrders() {
   // Get all orders from Mongo DB.
   const getOrders = async () => {
     try {
-      const response = await axios.get("http://localhost:8000/order/find")
-      setOrder([...response.data.data].reverse())
+      const response = await GetRequest("/order/find")
+      setOrder([...response.data].reverse())
     } catch (err) {
       console.log("Error loading order data.", err)
     }
