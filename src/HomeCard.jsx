@@ -1,17 +1,23 @@
 import { Link } from "react-router-dom"
 
-function BikeCard({ image }) {
+function HomeCard({ image, title = "Ride collection", to = "/product#hoodies" }) {
   return (
-    <div className="flex flex-col h-[50rem] bg-white border-4 overflow-hidden">
-      <Link to="/product#hoodies" className="block flex-1 min-h-80 font-bold text-sm text-white">
-        <img
-          src={image}
-          alt="images"
-          className="w-full h-full object-cover block"
-        />
-      </Link>
-    </div>
+    <Link
+      to={to}
+      className="group relative block h-[32rem] md:h-[50rem] overflow-hidden rounded-4xl
+                 border-4 border-black
+                 bg-neutral-900 shadow-lg transition-shadow duration-500 hover:shadow-2xl
+                 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-lime-400"
+    >
+      <img
+        src={image}
+        alt={title}
+        loading="lazy"
+        className="h-full w-full object-cover transition-transform duration-700 ease-out
+                   group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    </Link>
   )
 }
 
-export default BikeCard
+export default HomeCard

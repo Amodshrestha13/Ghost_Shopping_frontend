@@ -28,7 +28,7 @@ function HomeData() {
         {clothes.map((cloth, index) => (
           <div
             key={index}
-            className="fade-up"
+            className="fade-up  "
             style={{ animationDelay: `${index * 0.2}s` }}
           >
             <div className="h-full overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl [&_img]:transition-transform [&_img]:duration-700 hover:[&_img]:scale-110">
