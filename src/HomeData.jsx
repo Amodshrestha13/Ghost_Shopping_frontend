@@ -24,7 +24,7 @@ function HomeData() {
         }
       `}</style>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6 max-w-[1500px] mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6 max-w-[1500px] mx-auto">
         {clothes.map((cloth, index) => (
           <div
             key={index}
