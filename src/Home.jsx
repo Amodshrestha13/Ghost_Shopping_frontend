@@ -42,7 +42,7 @@ function Home() {
 
       {/* Floating contact button */}
       <a
-        href="https://www.youtube.com/"
+        href="https://www.instagram.com/a.m.d_002?fqnt=YTc1MmplNGJ2ZXlz&utm_source=qr"
         target="_blank"
         rel="noreferrer"
         aria-label="Contact us"
