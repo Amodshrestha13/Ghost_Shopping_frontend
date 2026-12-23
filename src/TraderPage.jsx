@@ -29,8 +29,8 @@ function TraderPage() {
   // Gets category data from Mongo DB.
   const getCategory = async ()=> {
     try{
-      const response = await axios.get('http://localhost:8000/category/find')
-      setCategory(response.data.data)
+      const response = await GetRequest('/category/find')
+      setCategory(response.data)
       
 
     }
