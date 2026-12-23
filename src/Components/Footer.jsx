@@ -27,7 +27,6 @@ function Footer() {
           <nav className="flex flex-wrap justify-center gap-6 text-sm font-bold uppercase tracking-wider text-gray-400">
             <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <Link to="/product" className="transition-colors hover:text-white">Products</Link>
-            <Link to="/cart" className="transition-colors hover:text-white">Cart</Link>
             <Link to="/profile" className="transition-colors hover:text-white">Profile</Link>
           </nav>
 
