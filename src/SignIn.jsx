@@ -102,20 +102,7 @@ function SignIn() {
             />
           </div>
 
-          {/* Role */}
-          <div className="group relative mb-4">
-            <Users size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-white/50 group-focus-within:text-black" />
-            <select
-              aria-label="Role"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full cursor-pointer appearance-none rounded-full border border-white/20 bg-white/10 py-3.5 pl-11 pr-12 text-base text-white outline-none transition-all duration-300 focus:bg-white focus:text-black focus:shadow-[0_0_25px_rgba(255,255,255,0.4)]"
-            >
-              <option value="user" className="text-black">Customer</option>
-              <option value="admin" className="text-black">Admin</option>
-            </select>
-            <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/50 group-focus-within:text-black" />
-          </div>
+         
 
           {/* Password */}
           <div className="group relative">

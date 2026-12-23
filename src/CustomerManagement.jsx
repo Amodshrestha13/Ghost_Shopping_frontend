@@ -171,15 +171,30 @@ const deleteUser = async (id) => {
 
   <div className="group flex min-h-[180px] items-center justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-black hover:bg-gray-50 hover:shadow-xl">
 
-    <div>
-      <p className="text-sm font-semibold text-gray-500 transition-colors duration-300 group-hover:text-black">
-        Total Customers
-      </p>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-1 lg:grid-cols-1">
 
-      <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-black transition-transform duration-300 group-hover:scale-110">
-        {user.length}
-      </h2>
-    </div>
+  <div className="rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+    <p className="text-sm font-semibold text-white/80">Total Customers</p>
+    <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
+      {user.filter((item) => item.role === "user").length}
+    </h2>
+  </div>
+
+  <div className="rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+    <p className="text-sm font-semibold text-white/80">Total Admins</p>
+    <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
+      {user.filter((item) => item.role === "admin").length}
+    </h2>
+  </div>
+
+  <div className="rounded-2xl bg-gradient-to-br from-gray-800 to-black p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+    <p className="text-sm font-semibold text-white/80">Total Users</p>
+    <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
+      {user.length}
+    </h2>
+  </div>
+
+</div>
 
   </div>
 

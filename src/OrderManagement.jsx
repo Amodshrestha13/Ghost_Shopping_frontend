@@ -1,5 +1,5 @@
 
-import { Pen, Search, Trash2, ShoppingBag, ArrowUpRight} from "lucide-react"
+import { Pen, Search, Trash2, ShoppingBag, ArrowUpRight, CircleCheck, Clock, CircleX} from "lucide-react"
 import TraderNav from "./Components/TraderNav"
 import { useState, useEffect } from "react"
 import axios from "axios"
@@ -96,35 +96,61 @@ const updateStatus = async (id, newStatus) => {
             </div>
 
             {/* Statistics */}
-            <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-
+<div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
               {/* Total Orders */}
-              <div className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-black hover:shadow-lg">
-
-                <div className="flex items-start justify-between">
-
-                  <div>
-                    <p className="text-sm font-semibold text-gray-500 transition group-hover:text-black">
-                      Total Orders
-                    </p>
-
-                    <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-black">
-                      {Order.length}
-                    </h2>
-
-                    <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-green-600">
-                      <ArrowUpRight size={15} />
-                      Orders received
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-gray-100 p-4 text-gray-800 transition duration-300 group-hover:bg-black group-hover:text-white">
-                    <ShoppingBag size={25} />
-                  </div>
-
+              <div className="group flex items-start justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-black hover:shadow-lg">
+                <div>
+                  <p className="text-sm font-semibold text-gray-500">Total Orders</p>
+                  <h2 className="mt-3 text-3xl font-extrabold text-black lg:text-4xl">{Order.length}</h2>
+                  <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-gray-600">
+                    <ArrowUpRight size={15} className="shrink-0" /> Orders received
+                  </p>
                 </div>
-
+                <div className="shrink-0 rounded-2xl bg-gray-100 p-3 text-gray-800 transition group-hover:bg-black group-hover:text-white">
+                  <ShoppingBag size={24} />
+                </div>
               </div>
+
+              {/* Delivered Orders */}
+              <div className="group flex items-start justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-500 hover:shadow-lg">
+                <div>
+                  <p className="text-sm font-semibold text-gray-500">Delivered</p>
+                  <h2 className="mt-3 text-3xl font-extrabold text-black lg:text-4xl">
+                    {Order.filter((item) => item.status?.toLowerCase() === "delivered").length}
+                  </h2>
+                  <p className="mt-3 text-xs font-semibold text-green-600">Successfully completed</p>
+                </div>
+                <div className="shrink-0 rounded-2xl bg-green-100 p-3 text-green-700 transition group-hover:bg-green-600 group-hover:text-white">
+                  <CircleCheck size={24} />
+                </div>
+              </div>
+
+              {/* Pending Orders */}
+              <div className="group flex items-start justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-500 hover:shadow-lg">
+                <div>
+                  <p className="text-sm font-semibold text-gray-500">Pending</p>
+                  <h2 className="mt-3 text-3xl font-extrabold text-black lg:text-4xl">
+                    {Order.filter((item) => item.status?.toLowerCase() === "pending").length}
+                  </h2>
+                  <p className="mt-3 text-xs font-semibold text-amber-600">Awaiting delivery</p>
+                </div>
+                <div className="shrink-0 rounded-2xl bg-amber-100 p-3 text-amber-700 transition group-hover:bg-amber-500 group-hover:text-white">
+                  <Clock size={24} />
+                </div>
+              </div>
+              {/* Cancelled Orders */}
+            <div className="group flex items-start justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-500 hover:shadow-lg">
+              <div>
+                <p className="text-sm font-semibold text-gray-500">Cancelled</p>
+                <h2 className="mt-3 text-3xl font-extrabold text-black lg:text-4xl">
+                  {Order.filter((item) => item.status?.toLowerCase() === "cancelled").length}
+                </h2>
+                <p className="mt-3 text-xs font-semibold text-red-600">Orders cancelled</p>
+              </div>
+              <div className="shrink-0 rounded-2xl bg-red-100 p-3 text-red-700 transition group-hover:bg-red-600 group-hover:text-white">
+                <CircleX size={24} />
+              </div>
+            </div>
 
             </div>
 
@@ -217,7 +243,7 @@ const updateStatus = async (id, newStatus) => {
                                 </p>
 
                                 <p className="mt-1 text-xs text-gray-400">
-                                  Customer
+                                  {item.user?.role}
                                 </p>
                               </div>
 
@@ -260,23 +286,23 @@ const updateStatus = async (id, newStatus) => {
                           </td>
 
                           {/* Status */}
-                          <td className="px-6 py-5 text-center">
-                            <select
-                              value={item.status || "Pending"}
-                              onChange={(e) => updateStatus(item._id, e.target.value)}
-                              className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold outline-none transition ${
-                                item.status === "Delivered"
-                                  ? "border-green-200 bg-green-50 text-green-700"
-                                  : "border-yellow-200 bg-yellow-50 text-yellow-700"
-                              }`}
-                            >
-                              <option value="Pending">Pending</option>
-                              <option value="Delivered">Delivered</option>
-                              <option value="Cancelled" >Cancelled</option>
-
-
-                            </select>
-                          </td>
+                       <td className="px-6 py-5 text-center">
+                          <select
+                            value={item.status || "Pending"}
+                            onChange={(e) => updateStatus(item._id, e.target.value)}
+                            className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold outline-none transition ${
+                              item.status === "Delivered"
+                                ? "border-green-200 bg-green-50 text-green-700"
+                                : item.status === "Cancelled"
+                                ? "border-red-200 bg-red-50 text-red-700"
+                                : "border-yellow-200 bg-yellow-50 text-yellow-700"
+                            }`}
+                          >
+                            <option value="Pending">Pending</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                          </select>
+                        </td>
 
                           {/* Delete */}
                           <td className="px-6 py-5 text-center">

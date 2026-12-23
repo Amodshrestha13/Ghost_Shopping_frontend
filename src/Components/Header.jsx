@@ -105,11 +105,29 @@ function Header() {
               </button>
             </>
           ) : (
-            <NavLink to="/login" className={`${linkClass} gap-2 whitespace-nowrap`}>
-              <span className="text-xs sm:text-sm font-bold">Log in</span>
-              <LogIn size={20} className="hidden sm:block" />
-              
-            </NavLink>
+             <div className="relative">
+    <NavLink to="/login" className={`${linkClass} gap-2 whitespace-nowrap`}>
+      <span className="text-xs sm:text-sm font-bold">Log in</span>
+      <LogIn size={20} className="hidden sm:block" />
+    </NavLink>
+
+    {/* notification: click it to close */}
+    <div
+  role="status"
+  ref={(el) => {
+    if (el) {
+      setTimeout(() => {
+        el.style.display = "none";
+      }, 5000);
+    }
+  }}
+  onClick={(e) => (e.currentTarget.style.display = "none")}
+  className="absolute right-0 top-full z-50 mt-2 w-56 cursor-pointer rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-lg"
+>
+  Log in to purchase products and add items to cart.
+</div>
+  </div>
+            
           )}
         </nav>
       </div>

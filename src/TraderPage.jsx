@@ -702,7 +702,7 @@ const monthlyValue = product
 
       </main>
     </div>
-  );
+  );  
 }
 
-export default TraderPage;
+export default TraderPage
